@@ -1,0 +1,5 @@
+# PNG output (required)
+Pillow>=9
+
+# Only needed when the core outputs RGB565 / 0RGB1555 frames (the melonDS DS core uses XRGB8888)
+numpy

@@ -1,0 +1,11 @@
+{
+  "frames": 200,
+  "events": [
+    {"press": "A", "start": 20, "hold": 4},
+    {"press": ["DOWN"], "start": 40, "hold": 3},
+    {"press": "A", "start": 60, "hold": 3},
+    {"touch": [128, 90], "start": 90, "hold": 5},
+    {"shot": {"at": 61, "path": "script_061.png"}},
+    {"shot": {"at": 200, "path": "script_200.png"}}
+  ]
+}

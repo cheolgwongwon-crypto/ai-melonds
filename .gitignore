@@ -1,0 +1,19 @@
+# Downloaded libretro core binaries (get them with setup_core.sh)
+cores/
+
+# Test ROMs (commercial dumps stay out of git; homebrew is fetched from its upstream)
+test-roms/
+*.nds
+
+# Save files and screenshots produced locally
+saves/
+shots/
+*.sav
+*.dsv
+
+# Core log written on every run
+last_core_log.txt
+
+# Python
+__pycache__/
+*.pyc
