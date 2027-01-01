@@ -14,6 +14,9 @@ shots/
 # Core log written on every run
 last_core_log.txt
 
+# RL bridge binary built locally from the game source (mailbox-newleaf-q/train)
+mailbox-newleaf-q/train/env_bin
+
 # Python
 __pycache__/
 *.pyc

@@ -82,6 +82,7 @@ ai-melonds/
 ├── run_nds.py            # the harness (libretro frontend, pure ctypes)
 ├── setup_core.sh         # downloads the official Libretro melonDS DS core into ./cores/
 ├── selftest.py           # end-to-end self-test (core, GX 3D, boot, JSON timeline)
+├── mailbox-newleaf-q/    # closed-loop RAM mailbox example (PKAI + NewLeaf-DS Q-runner)
 ├── requirements.txt      # Pillow (+ numpy for RGB565/1555 cores)
 ├── examples/seq.json     # JSON timeline example
 ├── docs/                 # preview screenshots (our own homebrew + open-source clown3d-DS)
@@ -92,6 +93,25 @@ ai-melonds/
 **Not shipped here (gitignored):** core binaries (`cores/`), ROMs (`*.nds`, `test-roms/`),
 saves (`saves/`), captured screens (`shots/`), and the per-run `last_core_log.txt`.
 Bring your own ROMs (homebrew or dumps you own) and fetch the core with `setup_core.sh`.
+
+## Closed-Loop RAM Mailbox Example (`PKAI` + NewLeaf-DS Q-Runner)
+
+[`mailbox-newleaf-q/`](mailbox-newleaf-q/README.md) shows the loop closed: the game publishes a
+64-byte state key into a fixed RAM mailbox every frame (`ai_mailbox.h`: magic `"PKAI"`, version 1,
+checksum `sum ^ 0xA5A5A5A5`, a 2-line `main.c` patch), the harness scans it straight out of the
+core's system RAM (no symbol addresses needed), and a learned tabular Q-policy
+(`newleaf_q_policy.json`, 9,511 states, 7 DS buttons) picks the next action, which is injected
+frame-by-frame — no GUI, no GDB halt, no keyboard focus.
+
+- `auto_libretro.py` — headless closed-loop runner (recommended), can save PNGs and an
+  ai-melonds `--script` replay timeline.
+- `auto_melonds.py` + `extract_state.py` — same loop against a GUI melonDS GDB-stub mailbox.
+- `run_q_policy.py` — standalone policy executor (`info` / `probe` / `stdin` / `watch` / `manual`).
+- `train/` — the Q-learning training pipeline (`env_main.c` bridge over the unmodified game C
+  core, `train_newleaf_ai.py`, `plot_training.py`) plus logs and the learning-curve figure.
+
+ROMs and the game source are not included; rebuild the ROM with the 2-line `ai_mailbox.h` patch
+described in [`mailbox-newleaf-q/README.md`](mailbox-newleaf-q/README.md).
 
 ## The core
 
